@@ -25,12 +25,12 @@ section .text
     mov rcx, title ; window title
     call window_create
     cmp rax, 0
-    jne .sysexit
+    jne .exit
 
     mov rdi, [window]
     call window_make_opengl_context
     cmp rax, 0
-    jne .sysexit
+    jne .exit
     
   .loop:
     mov rdi, [window]
@@ -41,25 +41,27 @@ section .text
     mov rdi, [window]
     call window_poll_events
     cmp rax, 0
-    jne .sysexit
+    jne .exit
 
     mov rdi, [window]
     call window_swap_buffers
     cmp rax, 0
-    jne .sysexit
+    jne .exit
 
     jmp .loop
 
   .done:
+    mov rdx, stop_len
+    mov rsi, stop_msg
+    call print
+
     mov rdi, [window]
     call window_destroy
+    mov rax, 0
 
-  .sysexit:
+  .exit:
     add rsp, 8
-
-    mov rax, 60 ; exit
-    mov rdi, 0  ; exit code
-    syscall
+    ret
 
 section .bss
   window resq 1
