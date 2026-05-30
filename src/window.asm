@@ -57,3 +57,10 @@ extern window_set_mouse_event
 extern window_set_vscroll_event
 extern window_set_hscroll_event
 extern window_set_size_event
+
+; param: handle, const char*
+; returns: none
+extern window_set_appname
+; param: handle, int major, int minor
+; returns: none
+extern window_set_glversion
