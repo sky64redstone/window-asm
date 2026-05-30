@@ -14,6 +14,7 @@ LDFLAGS = -Lbuild/window-c/build -lwindow_c -lwindow
 SRC   = src
 BUILD = build
 WIN_C = git@github.com:sky64redstone/window-c.git
+WIN_C_BRANCH = v1.3
 
 ASM_SRC = $(SRC)/main.asm
 ASM_OBJ = $(ASM_SRC:$(SRC)/%.asm=$(BUILD)/%.o)
@@ -31,7 +32,7 @@ $(BUILD):
 $(BUILD)/%.o: $(SRC)/%.asm | $(BUILD)
 	$(ASM) $(ASMFLAGS) $< -o $@
 
-$(eval $(call build_repo,window-c,$(WIN_C)))
+$(eval $(call build_repo,window-c,$(WIN_C),$(WIN_C_BRANCH)))
 
 clean:
 	rm -rf $(BUILD)
